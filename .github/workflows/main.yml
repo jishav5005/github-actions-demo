@@ -1,5 +1,6 @@
 ---
-name: "Simple Github Actions WorkFlow Script "
+name: "Simple Github Actions Workflow Script"
+
 on:
   push:
     branches:
@@ -9,6 +10,7 @@ on:
 jobs:
   image-build-job:
     runs-on: ubuntu-latest
+
     steps:
       - name: "Date Command"
         run: date
@@ -23,9 +25,10 @@ jobs:
         run: |
           pwd
           ls -al
-     - name: "Installing Packer"
-       run: |
-         wget https://releases.hashicorp.com/packer/1.14.2/packer_1.14.2_linux_amd64.zip
-         unzip packer_1.14.2_linux_amd64.zip
-         pwd
-         ls -al
+
+      - name: "Installing Packer"
+        run: |
+          wget https://releases.hashicorp.com/packer/1.14.2/packer_1.14.2_linux_amd64.zip
+          unzip packer_1.14.2_linux_amd64.zip
+          pwd
+          ls -al
